@@ -158,8 +158,8 @@ export default function DotMatrixHandsCanvas() {
       const mR = mixAt(t, 2.4, 10.4, 1.6);
       const tick = Math.floor(t * 7);
 
-      const qWidth = isPortrait ? 0.44 : 0.2;
-      const qCenterY = isPortrait ? 0.33 : 0.385;
+      const qWidth = isPortrait ? 0.44 : 0.235;
+      const qCenterY = isPortrait ? 0.31 : 0.355;
 
       // Batch paths per quantised level (levels 1..4) for 60fps rendering
       const paths = [null, new Path2D(), new Path2D(), new Path2D(), new Path2D()];
@@ -168,7 +168,7 @@ export default function DotMatrixHandsCanvas() {
       for (let j = 0; j < rows; j += 1) {
         const shift = hash(j, tick) > 0.965 ? Math.round((hash(tick, j) - 0.5) * 8) : 0;
         const py = (j + 0.5) * rowStep;
-        const ey = (py / H - qCenterY) / 0.085;
+        const ey = (py / H - qCenterY) / 0.115;
 
         for (let i = 0; i < cols; i += 1) {
           const si = clamp(i - shift, 0, cols - 1);
