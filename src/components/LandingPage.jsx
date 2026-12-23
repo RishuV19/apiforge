@@ -1,30 +1,39 @@
 import { useEffect } from 'react';
 import {
   ArrowRight,
-  ExternalLink,
   Layers,
   ShieldCheck,
-  Keyboard,
-  Terminal,
 } from 'lucide-react';
-import HeroWireCanvas from './landing/HeroWireCanvas';
+import DotMatrixHandsCanvas from './landing/DotMatrixHandsCanvas';
 import HeroWorkbench from './landing/HeroWorkbench';
 import PipelineSimulator from './landing/PipelineSimulator';
 import InteractiveFeatureLab from './landing/InteractiveFeatureLab';
 
-const CAPABILITY_TICKER = [
-  'POST /api/proxy',
-  'SSRF IP & Metadata Guard',
-  'TTFB + Download Waterfall',
-  'Bi-Directional Query Sync',
-  'Collapsible JSON Tree',
-  'JSON Structural Diff',
-  'TypeScript Interface Inference',
-  'Concurrent Worker Benchmarks',
-  'WebSocket wss:// Stream',
-  'cURL Import & Multi-Lang Export',
-  'Ctrl+K Command Palette',
-  '11/11 Node Built-in Tests',
+const HERO_TRUST_MARKS = [
+  {
+    name: 'HTTP/REST',
+    path: 'M3 15c0-7 5-12 14-12-1 9-6 14-13 13l-1 2-2-1z',
+  },
+  {
+    name: 'SSRF Guard',
+    path: 'M10 1l8 4.5v9L10 19l-8-4.5v-9zM10 6l-4 2.3v4.4L10 15l4-2.3V8.3z',
+  },
+  {
+    name: 'TTFB Stream',
+    path: 'M1 5q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0zm0 7q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0z',
+  },
+  {
+    name: 'JSON Diff',
+    path: 'M10 1a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12zm0 3a3 3 0 110 6 3 3 0 010-6z',
+  },
+  {
+    name: 'TypeScript',
+    path: 'M1 17L7 6l3 5 3-7 6 13z',
+  },
+  {
+    name: 'WebSockets',
+    path: 'M10 1l9 4-9 4-9-4zm-9 8l9 4 9-4v3l-9 4-9-4zm0 5l9 4 9-4v2l-9 4-9-4z',
+  },
 ];
 
 export default function LandingPage({ onEnterStudio, onOpenPresetInStudio }) {
@@ -44,7 +53,7 @@ export default function LandingPage({ onEnterStudio, onOpenPresetInStudio }) {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     els.forEach((el) => observer.observe(el));
@@ -53,98 +62,84 @@ export default function LandingPage({ onEnterStudio, onOpenPresetInStudio }) {
 
   return (
     <div className="af-landing">
-      {/* ── Sticky Navigation ───────────────────────────────────────────── */}
-      <header className="af-lp-nav">
-        <div className="af-lp-container af-lp-nav-inner">
-          <a href="#top" className="af-lp-brand">
-            <span className="af-lp-mark" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M4 7h8l4 5-4 5H4l4-5-4-5Z" fill="currentColor" />
-                <path d="M14 7h6v2h-6V7Zm2 8h4v2h-4v-2Z" fill="currentColor" opacity="0.65" />
-              </svg>
-            </span>
-            <span className="af-lp-wordmark">APIForge</span>
-            <span className="af-lp-ver">v1.0</span>
+      {/* ── Kindred-Crafted Dot-Matrix Hands Hero (Connection & Trust) ───── */}
+      <section className="af-k-hero" aria-label="APIForge Connection and Trust Hero">
+        <DotMatrixHandsCanvas />
+
+        <nav className="af-k-nav" aria-label="Primary landing navigation">
+          <a href="#top" className="af-k-brand">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true">
+              <path d="M2 0h4v18H2zM7 9c3-1 5-4 6-9h3c-1 5-3 8-6 9 3 1 5 4 6 9h-3c-1-5-3-8-6-9z" />
+            </svg>
+            <span>APIForge</span>
           </a>
 
-          <nav className="af-lp-links" aria-label="Landing navigation">
-            <a href="#sandbox">Wire Studio</a>
-            <a href="#architecture">Packet Trace</a>
-            <a href="#capabilities">Interactive Lab</a>
-            <a href="#specs">Engineering</a>
-          </nav>
+          <a href="#sandbox" className="af-k-nav-link">Live Wire</a>
+          <a href="#architecture" className="af-k-nav-link">SSRF Trace</a>
+          <a href="#capabilities" className="af-k-nav-link">Benchmarks</a>
+          <a
+            href="https://github.com/RishuV19/apiforge"
+            target="_blank"
+            rel="noreferrer"
+            className="af-k-nav-link"
+          >
+            GitHub
+          </a>
+          <a href="#specs" className="af-k-nav-link">Verification</a>
 
-          <div className="af-lp-nav-actions">
-            <span className="af-lp-status-chip">
-              <span className="af-lp-dot" /> Relay Ready
-            </span>
-            <a
-              href="https://github.com/RishuV19/apiforge"
-              target="_blank"
-              rel="noreferrer"
-              className="af-lp-ghost-btn"
-            >
-              GitHub <ExternalLink size={13} />
+          <button type="button" className="af-k-signin" onClick={onEnterStudio}>
+            Open Studio
+          </button>
+        </nav>
+
+        <div className="af-k-copy">
+          <h1>
+            <span className="af-k-mute">Trusted Connections.</span>
+            <span>Verified on the Wire.</span>
+          </h1>
+          <p>
+            We’re not building another wrapper. We’re building direct visibility into every live request.
+          </p>
+          <div className="af-k-cta-row">
+            <div className="af-k-cta">
+              <button type="button" className="af-k-cta-btn" onClick={onEnterStudio}>
+                Join the workbench
+              </button>
+            </div>
+            <a href="#sandbox" className="af-k-scroll-hint">
+              Inspect live wire below ↓
             </a>
-            <button type="button" className="af-lp-primary-btn" onClick={onEnterStudio}>
-              Open Studio <ArrowRight size={14} />
-            </button>
           </div>
         </div>
-      </header>
 
-      {/* ── Dynamic Architectural Hero + Full Interactive Workbench ──────── */}
-      <section id="top" className="af-hero-stage">
-        <HeroWireCanvas />
-
-        <div className="af-lp-container af-hero-inner">
-          <div className="af-hero-center">
-            <div className="af-hero-badges">
-              <span className="af-lp-eyebrow">
-                <span className="af-lp-dot" />
-                <span>ZERO-CORS EDGE RELAY</span>
-              </span>
-              <span className="af-hero-bracket">[ HTTP / REST · WSS · BENCHMARKS ]</span>
+        <div className="af-k-logos" aria-label="Core protocols and reliability guarantees">
+          {HERO_TRUST_MARKS.map((item) => (
+            <div key={item.name} className="af-k-logo-item">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d={item.path} />
+              </svg>
+              <span>{item.name}</span>
             </div>
-
-            <h1 className="af-hero-title">
-              Ship faster when you can <span>inspect every byte</span> on the wire.
-            </h1>
-
-            <p className="af-hero-sub">
-              A keyboard-first API workbench powered by a hardened serverless relay. Execute live
-              HTTP requests without CORS blocks, inspect TTFB vs. download timing, run assertions,
-              diff JSON schemas, and benchmark concurrency right from your browser.
-            </p>
-
-            <div className="af-hero-actions">
-              <button type="button" className="af-lp-primary-btn lg" onClick={onEnterStudio}>
-                Launch Full Studio <ArrowRight size={15} />
-              </button>
-              <a href="#architecture" className="af-lp-secondary-btn lg">
-                Trace Packet Security
-              </a>
-              <span className="af-hero-kbd-hint">
-                <Keyboard size={14} /> Press <code>Ctrl + K</code> inside Studio
-              </span>
-            </div>
-          </div>
-
-          <HeroWorkbench onOpenPresetInStudio={onOpenPresetInStudio} />
+          ))}
         </div>
       </section>
 
-      {/* ── Architectural Telemetry Ticker ───────────────────────────────── */}
-      <div className="af-ticker-band" aria-label="Supported engineering primitives">
-        <div className="af-ticker-track">
-          {[...CAPABILITY_TICKER, ...CAPABILITY_TICKER].map((item, idx) => (
-            <span key={idx} className="af-ticker-item">
-              <Terminal size={12} />
-              <span>{item}</span>
-            </span>
-          ))}
+      {/* ── Live Interactive Wire Workbench Preview ──────────────────────── */}
+      <section className="af-lp-section" data-reveal>
+        <div className="af-lp-container">
+          <div className="af-lp-section-split">
+            <div className="af-lp-section-head" style={{ marginBottom: 0 }}>
+              <span className="af-lp-kicker">01 — LIVE WIRE WORKBENCH</span>
+              <h2>Send live requests and inspect real telemetry without CORS blocks.</h2>
+            </div>
+            <p className="af-lp-section-sub">
+              Executed in real time through <code>POST /api/proxy</code> with TTFB measurement,
+              collapsible JSON trees, assertions, and TypeScript inference.
+            </p>
+          </div>
+          <HeroWorkbench onOpenPresetInStudio={onOpenPresetInStudio} />
         </div>
-      </div>
+      </section>
 
       {/* ── Interactive Pipeline & SSRF Simulator ────────────────────────── */}
       <PipelineSimulator />
@@ -156,7 +151,7 @@ export default function LandingPage({ onEnterStudio, onOpenPresetInStudio }) {
       <section id="specs" className="af-lp-section tinted" data-reveal>
         <div className="af-lp-container">
           <div className="af-lp-section-head">
-            <span className="af-lp-kicker">03 — VERIFIED ENGINEERING</span>
+            <span className="af-lp-kicker">04 — VERIFIED ENGINEERING</span>
             <h2>Built with pure modular engines, unit tests, and clean system boundaries.</h2>
           </div>
 

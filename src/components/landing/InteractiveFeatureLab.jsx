@@ -166,7 +166,7 @@ export default function InteractiveFeatureLab({ onEnterStudio }) {
       <div className="af-lp-container">
         <div className="af-lp-section-split">
           <div className="af-lp-section-head" style={{ marginBottom: 0 }}>
-            <span className="af-lp-kicker">02 — INTERACTIVE ENGINEERING LAB</span>
+            <span className="af-lp-kicker">03 — INTERACTIVE ENGINEERING LAB</span>
             <h2>Four working modules you can test before opening the full IDE.</h2>
           </div>
           <button type="button" className="af-lp-secondary-btn" onClick={onEnterStudio}>

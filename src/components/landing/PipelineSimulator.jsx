@@ -80,7 +80,7 @@ export default function PipelineSimulator() {
       <div className="af-lp-container">
         <div className="af-lp-section-split">
           <div className="af-lp-section-head" style={{ marginBottom: 0 }}>
-            <span className="af-lp-kicker">01 — INTERACTIVE PACKET TRACE</span>
+            <span className="af-lp-kicker">02 — INTERACTIVE PACKET TRACE</span>
             <h2>Inspect how every request clears the SSRF-guarded serverless relay.</h2>
           </div>
           <p className="af-lp-section-sub">
