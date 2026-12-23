@@ -111,6 +111,8 @@ export function CurlImportModal({ onClose, onImport }) {
         </div>
         <p className="af-modal-sub">Paste any cURL snippet to populate URL, method, query params, headers, and JSON body.</p>
         <textarea
+          id="af-curl-input"
+          name="curlText"
           className="af-code-editor"
           style={{ minHeight: 160 }}
           value={curlText}
@@ -252,8 +254,10 @@ export function EnvManagerModal({ environments, activeEnvId, onSaveEnvs, onSelec
           {activeEnv && (
             <div className="af-env-editor">
               <div className="af-field-row">
-                <label>Environment Name</label>
+                <label htmlFor="af-env-name">Environment Name</label>
                 <input
+                  id="af-env-name"
+                  name="envName"
                   type="text"
                   value={activeEnv.name}
                   onChange={(e) =>
@@ -267,17 +271,24 @@ export function EnvManagerModal({ environments, activeEnvId, onSaveEnvs, onSelec
               {activeEnv.variables.map((v, idx) => (
                 <div key={v.id} className="af-kv-row">
                   <input
+                    id={`env-en-${v.id}`}
+                    name={`env-en-${idx}`}
                     type="checkbox"
                     checked={v.enabled !== false}
                     onChange={(e) => updateVar(idx, { enabled: e.target.checked })}
+                    aria-label="Toggle variable"
                   />
                   <input
+                    id={`env-k-${v.id}`}
+                    name={`env-k-${idx}`}
                     type="text"
                     value={v.key}
                     placeholder="Variable name"
                     onChange={(e) => updateVar(idx, { key: e.target.value })}
                   />
                   <input
+                    id={`env-v-${v.id}`}
+                    name={`env-v-${idx}`}
                     type="text"
                     value={v.value}
                     placeholder="Value"

@@ -92,6 +92,8 @@ export default function Sidebar({
         <div className="af-search-wrap">
           <Search size={13} className="af-search-icon" />
           <input
+            id="af-sidebar-filter"
+            name="endpointFilter"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

@@ -171,6 +171,8 @@ export default function RequestEditor({
       {/* ── Top Title + Action Bar ─────────────────────────────────────── */}
       <div className="af-req-title-row">
         <input
+          id="af-req-name"
+          name="requestName"
           type="text"
           className="af-req-title-input"
           value={request.name}
@@ -191,6 +193,8 @@ export default function RequestEditor({
       {/* ── URL Bar ────────────────────────────────────────────────────── */}
       <div className="af-url-bar">
         <select
+          id="af-req-method"
+          name="httpMethod"
           className={`af-method-select method-${request.method}`}
           value={request.method}
           onChange={(e) => onChange({ ...request, method: e.target.value })}
@@ -461,6 +465,8 @@ export default function RequestEditor({
               />
             ) : (
               <textarea
+                id="af-body-editor"
+                name="requestBody"
                 className="af-code-editor"
                 value={request.body || ''}
                 onChange={(e) => {
@@ -498,12 +504,16 @@ export default function RequestEditor({
                 {(request.assertions || []).map((a, idx) => (
                   <div key={a.id} className="af-assert-row">
                     <input
+                      id={`assert-en-${a.id}`}
+                      name={`assert-en-${idx}`}
                       type="checkbox"
                       checked={a.enabled !== false}
                       onChange={(e) => updateAssertion(idx, { enabled: e.target.checked })}
                       aria-label="Toggle assertion"
                     />
                     <select
+                      id={`assert-type-${a.id}`}
+                      name={`assert-type-${idx}`}
                       value={a.type}
                       onChange={(e) => updateAssertion(idx, { type: e.target.value })}
                     >
@@ -516,6 +526,8 @@ export default function RequestEditor({
 
                     {(a.type === 'jsonpath' || a.type === 'header') && (
                       <input
+                        id={`assert-target-${a.id}`}
+                        name={`assert-target-${idx}`}
                         type="text"
                         value={a.target || ''}
                         onChange={(e) => updateAssertion(idx, { target: e.target.value })}
@@ -524,6 +536,8 @@ export default function RequestEditor({
                     )}
 
                     <select
+                      id={`assert-op-${a.id}`}
+                      name={`assert-op-${idx}`}
                       value={a.operator}
                       onChange={(e) => updateAssertion(idx, { operator: e.target.value })}
                     >
@@ -548,6 +562,8 @@ export default function RequestEditor({
 
                     {a.operator !== 'exists' && a.operator !== '2xx' && (
                       <input
+                        id={`assert-exp-${a.id}`}
+                        name={`assert-exp-${idx}`}
                         type="text"
                         value={a.expected || ''}
                         onChange={(e) => updateAssertion(idx, { expected: e.target.value })}

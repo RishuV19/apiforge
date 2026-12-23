@@ -7,9 +7,13 @@ import {
   SlidersHorizontal,
   Terminal,
   Search,
+  Sun,
+  Moon,
+  ArrowLeft,
 } from 'lucide-react';
 import { DEFAULT_COLLECTION, DEFAULT_ENVIRONMENTS } from './lib/presets';
 import { evaluateAssertions, executeRequest, resolveRequest } from './lib/requestEngine';
+import LandingPage from './components/LandingPage';
 import Sidebar from './components/Sidebar';
 import RequestEditor from './components/RequestEditor';
 import ResponseViewer from './components/ResponseViewer';
@@ -63,18 +67,63 @@ export default function App() {
   const [envModalOpen, setEnvModalOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [splitPct, setSplitPct] = useState(49);
+  const [view, setView] = useState(() => (window.location.hash === '#studio' ? 'studio' : 'landing'));
+  const [studioTheme, setStudioTheme] = useState(() => localStorage.getItem('af_theme') || 'light');
   const splitRef = useRef(null);
 
   useEffect(() => {
+    const onHashChange = () => {
+      setView(window.location.hash === '#studio' ? 'studio' : 'landing');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if (view === 'studio' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((o) => !o);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [view]);
+
+  const enterStudio = () => {
+    window.location.hash = '#studio';
+    setView('studio');
+  };
+
+  const exitToLanding = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    setView('landing');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const toggleStudioTheme = () => {
+    setStudioTheme((prev) => {
+      const next = prev === 'light' ? 'carbon' : 'light';
+      localStorage.setItem('af_theme', next);
+      return next;
+    });
+  };
+
+  const openPresetInStudio = (preset) => {
+    const req = {
+      ...createBlankRequest(),
+      name: preset.label || 'Sandbox Request',
+      method: preset.method || 'GET',
+      url: preset.url,
+      headers: preset.headers || [],
+      bodyType: preset.bodyType || 'none',
+      body: preset.body || '',
+    };
+    setTabs((prev) => [...prev, req]);
+    setActiveTabId(req.id);
+    setMode('http');
+    enterStudio();
+  };
 
   const startSplitDrag = (e) => {
     e.preventDefault();
@@ -252,21 +301,46 @@ export default function App() {
     }
   };
 
+  if (view === 'landing') {
+    return (
+      <LandingPage
+        onEnterStudio={enterStudio}
+        onOpenPresetInStudio={openPresetInStudio}
+      />
+    );
+  }
+
   return (
-    <div className="af-shell">
+    <div className="af-shell" data-theme={studioTheme}>
       {/* ── Top Application Bar ────────────────────────────────────────── */}
       <header className="af-header">
-        <div className="af-logo">
-          <div className="af-logo-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M4 7h8l4 5-4 5H4l4-5-4-5Z" fill="currentColor" opacity="0.92" />
-              <path d="M14 7h6v2h-6V7Zm2 8h4v2h-4v-2Z" fill="currentColor" opacity="0.65" />
-            </svg>
-          </div>
-          <div className="af-logo-text">
-            <span className="af-logo-title">APIForge</span>
-            <span className="af-logo-ver">v1.0</span>
-          </div>
+        <div className="af-header-left">
+          <button
+            type="button"
+            className="af-logo af-logo-btn"
+            onClick={exitToLanding}
+            title="Back to Landing Overview"
+          >
+            <div className="af-logo-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h8l4 5-4 5H4l4-5-4-5Z" fill="currentColor" opacity="0.92" />
+                <path d="M14 7h6v2h-6V7Zm2 8h4v2h-4v-2Z" fill="currentColor" opacity="0.65" />
+              </svg>
+            </div>
+            <div className="af-logo-text">
+              <span className="af-logo-title">APIForge</span>
+              <span className="af-logo-ver">v1.0</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="af-btn-subtle"
+            onClick={exitToLanding}
+            title="Return to Landing Page"
+          >
+            <ArrowLeft size={12} /> Overview
+          </button>
         </div>
 
         <div className="af-mode-switch" role="tablist" aria-label="Protocol mode">
@@ -304,6 +378,8 @@ export default function App() {
 
           <div className="af-env-select-wrap">
             <select
+              id="af-env-select"
+              name="activeEnvironment"
               value={activeEnv?.id || ''}
               onChange={(e) => selectEnv(e.target.value)}
               aria-label="Active Environment"
@@ -324,6 +400,16 @@ export default function App() {
               <SlidersHorizontal size={14} />
             </button>
           </div>
+
+          <button
+            type="button"
+            className="af-icon-btn"
+            onClick={toggleStudioTheme}
+            title={`Switch to ${studioTheme === 'light' ? 'Carbon' : 'Light'} Studio Theme`}
+            aria-label={`Switch to ${studioTheme === 'light' ? 'Carbon' : 'Light'} Studio Theme`}
+          >
+            {studioTheme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
         </div>
       </header>
 

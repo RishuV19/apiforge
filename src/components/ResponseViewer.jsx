@@ -587,9 +587,11 @@ export default function ResponseViewer({
         {resTab === 'load' && (
           <div className="af-load-panel">
             <div className="af-load-controls">
-              <label>
+              <label htmlFor="af-load-total">
                 Requests
                 <input
+                  id="af-load-total"
+                  name="loadTotal"
                   type="number"
                   min={2}
                   max={50}
@@ -597,9 +599,11 @@ export default function ResponseViewer({
                   onChange={(e) => setLoadTotal(Math.min(50, Math.max(2, Number(e.target.value) || 2)))}
                 />
               </label>
-              <label>
+              <label htmlFor="af-load-conc">
                 Concurrency
                 <input
+                  id="af-load-conc"
+                  name="loadConc"
                   type="number"
                   min={1}
                   max={10}

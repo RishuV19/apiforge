@@ -46,6 +46,8 @@ APIForge is a lightweight, keyboard-first developer workbench built with **React
 
 ## Key Features
 
+- **Architectural Landing Page & Live Wire Sandbox**: Clean light-paper overview page featuring a live interactive API sandbox (`/api/proxy`), TTFB timing bar, capabilities breakdown, and direct handoff into the full workbench (`#studio`).
+- **Dual Studio Themes (Light & Carbon)**: Switch seamlessly between architectural Light Paper and flat Carbon modes directly from the workbench header.
 - **CORS-Free HTTP/REST Runner**: Supports `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS` with TTFB vs. download timing waterfalls and size metrics.
 - **Bi-Directional URL & Params Sync**: Edit `?key=value` directly in the URL bar or in the Params table—both stay synchronized while preserving `{{env}}` variables.
 - **Environments & Auth**: Switch between `Public Live APIs`, `Localhost Dev`, or custom environments; inject `Bearer`, `Basic`, or `API Key` credentials automatically.

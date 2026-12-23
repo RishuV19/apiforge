@@ -69,6 +69,8 @@ export default function WebSocketStudio() {
       <div className="af-url-bar">
         <span className="af-ws-badge">WSS</span>
         <input
+          id="af-ws-url"
+          name="wsUrl"
           type="text"
           className="af-url-input"
           value={wsUrl}
@@ -101,6 +103,8 @@ export default function WebSocketStudio() {
             </button>
           </div>
           <textarea
+            id="af-ws-msg"
+            name="wsMessage"
             className="af-code-editor"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
