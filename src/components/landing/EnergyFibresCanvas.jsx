@@ -159,6 +159,25 @@ vec3 rotZ(vec3 p, float a) {
   return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z);
 }
 
+vec3 getTubePt(int idx) {
+  if (idx <= 0) return uTubePts[0];
+  if (idx == 1) return uTubePts[1];
+  if (idx == 2) return uTubePts[2];
+  if (idx == 3) return uTubePts[3];
+  if (idx == 4) return uTubePts[4];
+  if (idx == 5) return uTubePts[5];
+  if (idx == 6) return uTubePts[6];
+  if (idx == 7) return uTubePts[7];
+  if (idx == 8) return uTubePts[8];
+  if (idx == 9) return uTubePts[9];
+  if (idx == 10) return uTubePts[10];
+  if (idx == 11) return uTubePts[11];
+  if (idx == 12) return uTubePts[12];
+  if (idx == 13) return uTubePts[13];
+  if (idx == 14) return uTubePts[14];
+  return uTubePts[15];
+}
+
 vec3 catmullRom16(float t) {
   float st = clamp(t, 0.0, 1.0) * 15.0;
   int idx = int(floor(st));
@@ -167,10 +186,10 @@ vec3 catmullRom16(float t) {
   int i1 = idx;
   int i2 = min(15, idx + 1);
   int i3 = min(15, idx + 2);
-  vec3 p0 = uTubePts[i0];
-  vec3 p1 = uTubePts[i1];
-  vec3 p2 = uTubePts[i2];
-  vec3 p3 = uTubePts[i3];
+  vec3 p0 = getTubePt(i0);
+  vec3 p1 = getTubePt(i1);
+  vec3 p2 = getTubePt(i2);
+  vec3 p3 = getTubePt(i3);
   float f2 = f * f;
   float f3 = f2 * f;
   return 0.5 * (
@@ -246,7 +265,7 @@ vec3 evalBeamPoint(float u, vec4 s0, vec4 s1, float idx, out float satinBrightne
   float reachU = u * uBeamReveal;
   vec2 anchorW = worldOrigin(uAnchorX, uAnchorY);
   float hornLen = 3.2 * uHW;
-  float radial = uHornR * (0.25 + 0.75 * pow(reachU, 1.35)) * (0.4 + 0.6 * s0.y);
+  float radial = uHornR * (0.25 + 0.75 * pow(max(reachU, 1e-4), 1.35)) * (0.4 + 0.6 * s0.y);
   vec3 pHorn = vec3(
     anchorW.x - reachU * hornLen,
     anchorW.y + sin(ph) * radial + sin(reachU * 3.0 + s1.x * 6.28 - uTime * 1.1) * 0.06 * reachU,
@@ -319,6 +338,7 @@ vec4 toClip(vec3 worldPos, out float camW) {
 
 const STRAND_VS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 
 layout(location = 0) in float aU;
 layout(location = 1) in float aSide;
@@ -389,7 +409,7 @@ void main() {
   float finalW = baseW + blurW;
   float dofAtten = baseW / max(0.01, finalW);
 
-  vec2 offsetNdc = (normPx * aSide * finalW) / uResolution;
+  vec2 offsetNdc = (normPx * aSide * finalW * 2.0) / uResolution;
   gl_Position = vec4(ndc0 + offsetNdc, 0.0, 1.0);
 
   vCross = aSide;
@@ -403,6 +423,7 @@ void main() {
 
 const STRAND_FS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 
 in float vCross;
 in float vU;
@@ -450,6 +471,7 @@ void main() {
 
 const SPRITE_VS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 
 layout(location = 0) in vec2 aQuad;
 layout(location = 1) in vec4 aSeed0;
@@ -547,6 +569,7 @@ void main() {
 
 const SPRITE_FS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 in float vAlpha;
@@ -572,6 +595,7 @@ void main() {
 
 const QUAD_VS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 layout(location = 0) in vec2 aPos;
 out vec2 vUv;
 void main() {
@@ -582,6 +606,7 @@ void main() {
 
 const BLUR_FS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 in vec2 vUv;
 uniform sampler2D uTex;
 uniform vec2 uDir;
@@ -600,6 +625,7 @@ void main() {
 
 const COMPOSITE_FS = /* glsl */ `#version 300 es
 precision highp float;
+precision highp int;
 in vec2 vUv;
 uniform sampler2D uSharp;
 uniform sampler2D uBlur4;
@@ -693,7 +719,8 @@ export default function EnergyFibresCanvas({ tauRef, introSecRef, reducedMotion 
       spriteProg = linkProgram(gl, SPRITE_VS, SPRITE_FS);
       blurProg = linkProgram(gl, QUAD_VS, BLUR_FS);
       compProg = linkProgram(gl, QUAD_VS, COMPOSITE_FS);
-    } catch {
+    } catch (err) {
+      console.error('[EnergyFibres WebGL2 shader error]', err);
       return undefined;
     }
 
@@ -827,14 +854,14 @@ export default function EnergyFibresCanvas({ tauRef, introSecRef, reducedMotion 
 
       const buildSet = (hf) => {
         const s = createRT(gl, bw, bh, hf);
-        if (!s.complete) return null;
-        return {
-          s,
-          b4a: createRT(gl, Math.max(1, Math.floor(bw / 4)), Math.max(1, Math.floor(bh / 4)), hf),
-          b4b: createRT(gl, Math.max(1, Math.floor(bw / 4)), Math.max(1, Math.floor(bh / 4)), hf),
-          b8a: createRT(gl, Math.max(1, Math.floor(bw / 8)), Math.max(1, Math.floor(bh / 8)), hf),
-          b8b: createRT(gl, Math.max(1, Math.floor(bw / 8)), Math.max(1, Math.floor(bh / 8)), hf),
-        };
+        const b4a = createRT(gl, Math.max(1, Math.floor(bw / 4)), Math.max(1, Math.floor(bh / 4)), hf);
+        const b4b = createRT(gl, Math.max(1, Math.floor(bw / 4)), Math.max(1, Math.floor(bh / 4)), hf);
+        const b8a = createRT(gl, Math.max(1, Math.floor(bw / 8)), Math.max(1, Math.floor(bh / 8)), hf);
+        const b8b = createRT(gl, Math.max(1, Math.floor(bw / 8)), Math.max(1, Math.floor(bh / 8)), hf);
+        if (!s.complete || !b4a.complete || !b4b.complete || !b8a.complete || !b8b.complete) {
+          return null;
+        }
+        return { s, b4a, b4b, b8a, b8b };
       };
 
       let set = useHalfFloat ? buildSet(true) : null;
@@ -842,7 +869,9 @@ export default function EnergyFibresCanvas({ tauRef, introSecRef, reducedMotion 
         useHalfFloat = false;
         set = buildSet(false);
       }
-      if (set) {
+      if (!set) {
+        console.error('[EnergyFibres WebGL2 FBO incomplete]', bw, bh);
+      } else {
         rtScene = set.s;
         rtB4A = set.b4a;
         rtB4B = set.b4b;
