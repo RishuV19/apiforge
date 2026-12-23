@@ -68,7 +68,7 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [splitPct, setSplitPct] = useState(49);
   const [view, setView] = useState(() => (window.location.hash === '#studio' ? 'studio' : 'landing'));
-  const [studioTheme, setStudioTheme] = useState(() => localStorage.getItem('af_theme') || 'light');
+  const [studioTheme, setStudioTheme] = useState(() => localStorage.getItem('af_studio_theme') || 'dark');
   const splitRef = useRef(null);
 
   useEffect(() => {
@@ -103,8 +103,8 @@ export default function App() {
 
   const toggleStudioTheme = () => {
     setStudioTheme((prev) => {
-      const next = prev === 'light' ? 'carbon' : 'light';
-      localStorage.setItem('af_theme', next);
+      const next = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('af_studio_theme', next);
       return next;
     });
   };
@@ -405,8 +405,8 @@ export default function App() {
             type="button"
             className="af-icon-btn"
             onClick={toggleStudioTheme}
-            title={`Switch to ${studioTheme === 'light' ? 'Carbon' : 'Light'} Studio Theme`}
-            aria-label={`Switch to ${studioTheme === 'light' ? 'Carbon' : 'Light'} Studio Theme`}
+            title={`Switch to ${studioTheme === 'light' ? 'Warm Dark' : 'Light'} Studio Theme`}
+            aria-label={`Switch to ${studioTheme === 'light' ? 'Warm Dark' : 'Light'} Studio Theme`}
           >
             {studioTheme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
           </button>
