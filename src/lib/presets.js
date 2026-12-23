@@ -1,0 +1,126 @@
+export const DEFAULT_ENVIRONMENTS = [
+  {
+    id: 'env-prod',
+    name: 'Public Live APIs',
+    variables: [
+      { id: 'v1', key: 'githubUser', value: 'RishuV19', enabled: true },
+      { id: 'v2', key: 'aetherBase', value: 'https://aether-acm-backend-2vqi.onrender.com', enabled: true },
+      { id: 'v3', key: 'lat', value: '28.6139', enabled: true },
+      { id: 'v4', key: 'lon', value: '77.2090', enabled: true },
+    ],
+  },
+  {
+    id: 'env-local',
+    name: 'Localhost Dev',
+    variables: [
+      { id: 'v1', key: 'githubUser', value: 'RishuV19', enabled: true },
+      { id: 'v2', key: 'aetherBase', value: 'http://localhost:8000', enabled: true },
+      { id: 'v3', key: 'lat', value: '37.7749', enabled: true },
+      { id: 'v4', key: 'lon', value: '-122.4194', enabled: true },
+    ],
+  },
+];
+
+export const DEFAULT_COLLECTION = [
+  {
+    id: 'req-gh-user',
+    name: 'GitHub Profile',
+    folder: 'Developer APIs',
+    method: 'GET',
+    url: 'https://api.github.com/users/{{githubUser}}',
+    params: [],
+    headers: [{ id: 'h1', key: 'Accept', value: 'application/vnd.github+json', enabled: true }],
+    auth: { type: 'none' },
+    bodyType: 'none',
+    body: '',
+    formParams: [],
+    assertions: [
+      { id: 'a1', type: 'status', operator: 'eq', expected: '200', enabled: true },
+      { id: 'a2', type: 'latency', operator: 'lte', expected: '2000', enabled: true },
+      { id: 'a3', type: 'jsonpath', target: 'login', operator: 'exists', expected: '', enabled: true },
+    ],
+  },
+  {
+    id: 'req-gh-repos',
+    name: 'GitHub Repos (Sorted)',
+    folder: 'Developer APIs',
+    method: 'GET',
+    url: 'https://api.github.com/users/{{githubUser}}/repos',
+    params: [
+      { id: 'p1', key: 'sort', value: 'updated', enabled: true },
+      { id: 'p2', key: 'per_page', value: '6', enabled: true },
+    ],
+    headers: [{ id: 'h1', key: 'Accept', value: 'application/vnd.github+json', enabled: true }],
+    auth: { type: 'none' },
+    bodyType: 'none',
+    body: '',
+    formParams: [],
+    assertions: [
+      { id: 'a1', type: 'status', operator: '2xx', expected: '', enabled: true },
+      { id: 'a2', type: 'jsonpath', target: '[0].name', operator: 'exists', expected: '', enabled: true },
+    ],
+  },
+  {
+    id: 'req-weather',
+    name: 'Open-Meteo Live Weather',
+    folder: 'Telemetry & Geo',
+    method: 'GET',
+    url: 'https://api.open-meteo.com/v1/forecast',
+    params: [
+      { id: 'p1', key: 'latitude', value: '{{lat}}', enabled: true },
+      { id: 'p2', key: 'longitude', value: '{{lon}}', enabled: true },
+      { id: 'p3', key: 'current_weather', value: 'true', enabled: true },
+    ],
+    headers: [],
+    auth: { type: 'none' },
+    bodyType: 'none',
+    body: '',
+    formParams: [],
+    assertions: [
+      { id: 'a1', type: 'status', operator: 'eq', expected: '200', enabled: true },
+      { id: 'a2', type: 'jsonpath', target: 'current_weather.temperature', operator: 'exists', expected: '', enabled: true },
+    ],
+  },
+  {
+    id: 'req-post-echo',
+    name: 'Create Resource (POST JSON)',
+    folder: 'Mutations',
+    method: 'POST',
+    url: 'https://jsonplaceholder.typicode.com/posts',
+    params: [],
+    headers: [],
+    auth: { type: 'none' },
+    bodyType: 'json',
+    body: JSON.stringify(
+      {
+        title: 'APIForge Telemetry Probe',
+        service: 'aether-acm',
+        priority: 'high',
+        userId: 19,
+      },
+      null,
+      2
+    ),
+    formParams: [],
+    assertions: [
+      { id: 'a1', type: 'status', operator: 'eq', expected: '201', enabled: true },
+      { id: 'a2', type: 'jsonpath', target: 'id', operator: 'exists', expected: '', enabled: true },
+    ],
+  },
+  {
+    id: 'req-aether-health',
+    name: 'AETHER Backend Health',
+    folder: 'Your Live Services',
+    method: 'GET',
+    url: '{{aetherBase}}/health',
+    params: [],
+    headers: [],
+    auth: { type: 'none' },
+    bodyType: 'none',
+    body: '',
+    formParams: [],
+    assertions: [
+      { id: 'a1', type: 'status', operator: '2xx', expected: '', enabled: true },
+    ],
+  },
+];
