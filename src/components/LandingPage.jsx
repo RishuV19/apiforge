@@ -152,7 +152,7 @@ export default function LandingPage({ onEnterStudio, onOpenPresetInStudio }) {
       if (heroRef.current) {
         const hExit = STORY_TRACKS.heroExit(tau);
         heroRef.current.style.opacity = String(1 - hExit);
-        heroRef.current.style.transform = `translate3d(0, calc(-50% - 185 * var(--u) - ${hExit * 75}vh), 0)`;
+        heroRef.current.style.transform = `translate3d(0, calc(-50% - 125 * var(--u) - ${hExit * 75}vh), 0)`;
         heroRef.current.style.pointerEvents = hExit > 0.7 ? 'none' : 'auto';
       }
 
